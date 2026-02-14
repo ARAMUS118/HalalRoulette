@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>HALAL ROULETTE - No Green No BS</title>
+  <style>
+    :root{
+      --bg0:#070b13;
+      --bg1:#0a1222;
+      --panel:#0b1426;
+      --panel2:#0b1426cc;
+      --stroke:#1b2b45;
+      --text:#e8eefc;
+      --muted:#a9b6d4;
+      --blue:#2f76ff;
+      --red:#ff3b30;
+      --black:#111827;
+      --gold:#f6c453;
+      --green:#25d366;
+      --shadow: 0 12px 30px rgba(0,0,0,.45);
+      --radius: 14px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1100px 700px at 30% 10%, #101c36 0%, rgba(16,28,54,0) 60%),
+        radial-gradient(900px 600px at 70% 0%, #0f2c3a 0%, rgba(15,44,58,0) 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      padding: 22px 14px 40px;
+    }
+
+    .wrap{
+      width:min(860px, 100%);
+      display:flex;
+      justify-content:center;
+    }
+
+    .card{
+      width:min(620px, 100%);
+      background: linear-gradient(180deg, rgba(10,18,34,.92), rgba(7,11,19,.92));
+      border:1px solid rgba(27,43,69,.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 18px 16px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .title{
+      font-size: 22px;
+      letter-spacing:.2px;
+      font-weight: 800;
+      margin:0 0 10px 0;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .title .green{ color: var(--green); font-weight:900; }
+    .chips{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom: 12px;
+    }
+    .chip{
+      background: rgba(14,22,40,.85);
+      border:1px solid rgba(27,43,69,.95);
+      color:var(--text);
+      padding:6px 10px;
+      border-radius: 999px;
+      font-weight:700;
+      font-size: 13px;
+    }
+
+    .controls{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      width: 320px;
+      max-width: 100%;
+    }
+
+    .row{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    label{
+      font-size: 13px;
+      color: var(--muted);
+      min-width: 70px;
+      font-weight:700;
+    }
+
+    input[type="number"]{
+      width: 100%;
+      max-width: 220px;
+      padding:10px 12px;
+      border-radius: 10px;
+      border:1px solid rgba(27,43,69,.95);
+      background: rgba(10,18,34,.92);
+      color:var(--text);
+      outline:none;
+      font-size: 14px;
+      font-weight:700;
+    }
+    input[type="number"]::placeholder{ color:#7f8db3; font-weight:600; }
+
+    .btn{
+      border:1px solid rgba(27,43,69,.95);
+      background: rgba(14,22,40,.85);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius: 10px;
+      font-weight:800;
+      font-size: 13px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .06s ease, filter .15s ease, background .15s ease;
+      min-width: 72px;
+      text-align:center;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn.small{ min-width:auto; padding:10px 11px; }
+
+    /* selection states */
+    .btn.sel-none{
+      background: linear-gradient(180deg, rgba(47,118,255,.95), rgba(47,118,255,.78));
+      border-color: rgba(47,118,255,.95);
+      color: white;
+      box-shadow: 0 0 0 1px rgba(47,118,255,.25), 0 10px 24px rgba(47,118,255,.18);
+    }
+    .btn.sel-red{
+      background: linear-gradient(180deg, rgba(255,59,48,.95), rgba(255,59,48,.75));
+      border-color: rgba(255,59,48,.9);
+      color: white;
+      box-shadow: 0 0 0 1px rgba(255,59,48,.25), 0 10px 24px rgba(255,59,48,.14);
+    }
+    .btn.sel-black{
+      background: linear-gradient(180deg, rgba(17,24,39,.95), rgba(17,24,39,.75));
+      border-color: rgba(120,130,160,.35);
+      color: #f3f7ff;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 10px 24px rgba(0,0,0,.22);
+    }
+    .btn.sel-odd{
+      background: linear-gradient(180deg, rgba(47,118,255,.95), rgba(47,118,255,.78));
+      border-color: rgba(47,118,255,.95);
+      color: white;
+      box-shadow: 0 0 0 1px rgba(47,118,255,.25), 0 10px 24px rgba(47,118,255,.18);
+    }
+    .btn.sel-even{
+      background: linear-gradient(180deg, rgba(47,118,255,.95), rgba(47,118,255,.78));
+      border-color: rgba(47,118,255,.95);
+      color: white;
+      box-shadow: 0 0 0 1px rgba(47,118,255,.25), 0 10px 24px rgba(47,118,255,.18);
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-top: 2px;
+    }
+    .play{
+      background: linear-gradient(180deg, rgba(47,118,255,.95), rgba(47,118,255,.78));
+      border-color: rgba(47,118,255,.95);
+      color: white;
+      min-width: 78px;
+    }
+    .iconbtn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      width: 44px;
+      height: 40px;
+    }
+    .iconbtn svg{ width:18px; height:18px; fill: #e9f0ff; opacity:.95; }
+    .iconbtn.off svg{ opacity:.45; }
+
+    /* middle spin area */
+    .stage{
+      margin-top: 14px;
+      height: 320px;
+      border-radius: 14px;
+      background: rgba(10,18,34,.55);
+      border:1px solid rgba(27,43,69,.75);
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .numberBox{
+      position:relative;
+      width: 210px;
+      height: 210px;
+      border-radius: 22px;
+      border: 1px solid rgba(27,43,69,.95);
+      background: radial-gradient(120px 120px at 30% 20%, rgba(255,255,255,.12), rgba(255,255,255,0) 60%),
+                  linear-gradient(180deg, rgba(10,18,34,.95), rgba(7,11,19,.88));
+      box-shadow: 0 18px 36px rgba(0,0,0,.35);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .bigNum{
+      font-size: 80px;
+      font-weight: 1000;
+      letter-spacing: .5px;
+      line-height: 1;
+      text-shadow: 0 12px 24px rgba(0,0,0,.45);
+    }
+    .bigNum.red{ color: #ffb1ac; }
+    .bigNum.black{ color: #d6deff; }
+
+    .resultText{
+      position:absolute;
+      right: 14px;
+      top: 10px;
+      font-weight: 900;
+      font-size: 12.5px;
+      letter-spacing: .2px;
+      text-align:right;
+      color: var(--muted);
+      opacity:.95;
+      max-width: 45%;
+      line-height: 1.3;
+      user-select:none;
+    }
+    .resultText .win{ color: var(--gold); }
+    .resultText .lose{ color: #ff6b63; }
+    .resultText .neutral{ color: #b9c6e8; }
+
+    /* sparks canvas overlay */
+    canvas#sparks{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+    }
+
+    .lower{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .panel{
+      border-radius: 14px;
+      border:1px solid rgba(27,43,69,.75);
+      background: rgba(10,18,34,.55);
+      padding: 12px 12px;
+    }
+    .panel h3{
+      margin:0 0 8px 0;
+      font-size: 14px;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .panel h3 span{ opacity:.95; }
+    .statLine{
+      font-size: 12.5px;
+      color: var(--text);
+      font-weight: 800;
+      margin: 2px 0;
+    }
+    .statLine .muted{ color: var(--muted); font-weight: 800; }
+
+    .rolls{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:7px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(27,43,69,.85);
+      background: rgba(14,22,40,.75);
+      font-weight: 900;
+      font-size: 12.5px;
+    }
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:999px;
+      background:#94a3b8;
+      box-shadow: 0 0 0 2px rgba(255,255,255,.08) inset;
+    }
+    .dot.red{ background: var(--red); }
+    .dot.black{ background: #111827; box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset; }
+
+    .gridTop{
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      justify-content:flex-start;
+      flex-wrap:wrap;
+    }
+
+    .hint{
+      font-size: 12px;
+      color: #9bb0da;
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+    .warn{
+      color: #ffb4ae;
+      font-weight: 800;
+      margin-top: 6px;
+      font-size: 12px;
+      display:none;
+    }
+
+    @media (max-width: 560px){
+      .card{ padding: 16px 14px; }
+      .stage{ height: 290px; }
+      .numberBox{ width: 190px; height: 190px; }
+      .bigNum{ font-size: 70px; }
+      .resultText{ max-width: 60%; }
+      label{ min-width: 72px; }
+      .controls{ width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1 class="title">🙏 HALAL ROULETTE 🙏 - No <span class="green">Green</span> No BS</h1>
+
+      <div class="chips">
+        <div class="chip">Balance: <span id="bal">$100</span></div>
+        <div class="chip">Last payout: <span id="lastPayout">$0</span></div>
+      </div>
+
+      <div class="gridTop">
+        <div class="controls">
+          <input id="bet" type="number" inputmode="numeric" min="1" step="1" placeholder="Bet amount" />
+
+          <div class="row">
+            <label>Color:</label>
+            <button class="btn" id="btnBlack">Black</button>
+            <button class="btn" id="btnRed">Red</button>
+            <button class="btn sel-none" id="btnColorNone">None</button>
+          </div>
+
+          <div class="row">
+            <label>Odd/Even:</label>
+            <button class="btn" id="btnOdd">Odd</button>
+            <button class="btn" id="btnEven">Even</button>
+            <button class="btn sel-none" id="btnParityNone">None</button>
+          </div>
+
+          <div class="actions">
+            <button class="btn play" id="playBtn">Play</button>
+            <button class="btn iconbtn" id="musicBtn" aria-label="Toggle music" title="Toggle music">
+              <!-- volume icon -->
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10v4a1 1 0 0 0 1 1h3l4 3a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1L7 9H4a1 1 0 0 0-1 1Zm13.5 2a3.5 3.5 0 0 0-2-3.16v6.32A3.5 3.5 0 0 0 16.5 12Zm0-8a1 1 0 0 1 .52.15A9 9 0 0 1 21 12a9 9 0 0 1-3.98 7.85 1 1 0 1 1-1.04-1.7A7 7 0 0 0 19 12a7 7 0 0 0-3.02-6.15A1 1 0 0 1 16.5 4Z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="hint">
+            Choose <b>Color</b> OR <b>Odd/Even</b> OR <b>both</b>.<br/>
+            One correct selection pays <b>2×</b>. Both correct pays <b>4×</b>.<br/>
+            If you choose both and only one matches, you <b>break even</b>.
+          </div>
+          <div class="warn" id="warn"></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="resultText" id="resultText"><span class="neutral">Ready.</span></div>
+
+        <div class="numberBox" aria-live="polite" aria-label="Roulette result">
+          <div class="bigNum black" id="bigNum">—</div>
+        </div>
+
+        <canvas id="sparks"></canvas>
+      </div>
+
+      <div class="lower">
+        <div class="panel">
+          <h3>📊 <span>Stats</span></h3>
+          <div class="statLine"><span class="muted">Total Spins:</span> <span id="spins">0</span></div>
+          <div class="statLine"><span class="muted">Total Wins:</span> <span id="wins">0</span></div>
+          <div class="statLine"><span class="muted">Win Rate:</span> <span id="winrate">0.0%</span></div>
+        </div>
+
+        <div class="panel">
+          <h3>🎲 <span>Last 10 Rolls</span></h3>
+          <div class="rolls" id="rolls"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // -------------------------
+  // Exact wheel mapping you gave (1–36 only, no green).
+  // -------------------------
+  const wheel = [
+    {n:28,c:"black"},{n:9,c:"red"},{n:26,c:"black"},{n:30,c:"red"},{n:11,c:"black"},{n:7,c:"red"},
+    {n:20,c:"black"},{n:32,c:"red"},{n:17,c:"black"},{n:5,c:"red"},{n:22,c:"black"},{n:34,c:"red"},
+    {n:15,c:"black"},{n:3,c:"red"},{n:24,c:"black"},{n:36,c:"red"},{n:13,c:"black"},{n:1,c:"red"},
+    {n:27,c:"red"},{n:10,c:"black"},{n:25,c:"red"},{n:29,c:"black"},{n:12,c:"red"},{n:8,c:"black"},
+    {n:19,c:"red"},{n:31,c:"black"},{n:18,c:"red"},{n:6,c:"black"},{n:21,c:"red"},{n:33,c:"black"},
+    {n:16,c:"red"},{n:4,c:"black"},{n:23,c:"red"},{n:35,c:"black"},{n:14,c:"red"},{n:2,c:"black"},
+  ].map(x => ({...x, p: (x.n % 2 === 0 ? "even" : "odd")}));
+
+  // -------------------------
+  // UI elements
+  // -------------------------
+  const elBal = document.getElementById("bal");
+  const elLastPayout = document.getElementById("lastPayout");
+  const elBet = document.getElementById("bet");
+  const elWarn = document.getElementById("warn");
+
+  const elBigNum = document.getElementById("bigNum");
+  const elResultText = document.getElementById("resultText");
+
+  const elSpins = document.getElementById("spins");
+  const elWins = document.getElementById("wins");
+  const elWinrate = document.getElementById("winrate");
+  const elRolls = document.getElementById("rolls");
+
+  const playBtn = document.getElementById("playBtn");
+  const musicBtn = document.getElementById("musicBtn");
+
+  const btnBlack = document.getElementById("btnBlack");
+  const btnRed = document.getElementById("btnRed");
+  const btnColorNone = document.getElementById("btnColorNone");
+
+  const btnOdd = document.getElementById("btnOdd");
+  const btnEven = document.getElementById("btnEven");
+  const btnParityNone = document.getElementById("btnParityNone");
+
+  // -------------------------
+  // Game state
+  // -------------------------
+  let balance = 100;
+  let lastPayout = 0;
+
+  let totalSpins = 0;
+  let totalWins = 0; // counts only true wins (net profit > 0)
+  let last10 = [];
+
+  let pickColor = "none";   // "red" | "black" | "none"
+  let pickParity = "none";  // "odd" | "even" | "none"
+
+  let spinning = false;
+
+  // -------------------------
+  // Audio (iOS-friendly approach)
+  // - Background music can only start after a user gesture.
+  // - We "unlock" audio on first tap/click.
+  // -------------------------
+  const audio = {
+    bg: new Audio("background.mp3"),
+    spin: new Audio("spin.mp3"),
+    lose: new Audio("lose.mp3"),
+    wins: Array.from({length:7}, (_,i)=> new Audio(`win${i+1}.mp3`))
+  };
+
+  // settings
+  audio.bg.loop = true;
+  audio.bg.volume = 0.35;
+  audio.spin.volume = 0.85;
+  audio.lose.volume = 0.9;
+  audio.wins.forEach(a => a.volume = 0.9);
+
+  let bgOn = true;
+  let audioUnlocked = false;
+
+  // Optional: WebAudio unlock for iOS
+  let audioCtx = null;
+  async function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx && audioCtx.state !== "running") await audioCtx.resume();
+    } catch (_) {}
+
+    // Try to prime HTMLAudio elements (best effort)
+    const prime = async (a) => {
+      try {
+        a.muted = true;
+        const p = a.play();
+        if (p && typeof p.then === "function") await p;
+        a.pause();
+        a.currentTime = 0;
+      } catch (_) {}
+      finally { a.muted = false; }
+    };
+
+    // Prime only short ones; background will start on Play
+    await Promise.all([prime(audio.spin), prime(audio.lose), prime(audio.wins[0])]);
+
+    // If user wants bg on, attempt start
+    if (bgOn) safePlay(audio.bg, true);
+  }
+
+  async function safePlay(a, isBg=false){
+    try {
+      // restart non-bg sounds cleanly
+      if (!isBg) { a.pause(); a.currentTime = 0; }
+      const p = a.play();
+      if (p && typeof p.then === "function") await p;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setMusicIcon() {
+    if (bgOn) {
+      musicBtn.classList.remove("off");
+      audio.bg.muted = false;
+    } else {
+      musicBtn.classList.add("off");
+      audio.bg.muted = true;
+      audio.bg.pause();
+    }
+  }
+
+  // unlock audio on any first interaction (mobile safari/chrome)
+  const unlockEvents = ["pointerdown","touchstart","mousedown","keydown"];
+  unlockEvents.forEach(ev => {
+    window.addEventListener(ev, unlockAudio, {once:true, passive:true});
+  });
+
+  // -------------------------
+  // Button selection styling
+  // (Your note: "None" looks different because it's selected.)
+  // -------------------------
+  function clearColorStyles(){
+    btnBlack.className = "btn";
+    btnRed.className = "btn";
+    btnColorNone.className = "btn";
+  }
+  function applyColorStyles(){
+    clearColorStyles();
+    if (pickColor === "black") btnBlack.className = "btn sel-black";
+    else if (pickColor === "red") btnRed.className = "btn sel-red";
+    else btnColorNone.className = "btn sel-none";
+  }
+
+  function clearParityStyles(){
+    btnOdd.className = "btn";
+    btnEven.className = "btn";
+    btnParityNone.className = "btn";
+  }
+  function applyParityStyles(){
+    clearParityStyles();
+    if (pickParity === "odd") btnOdd.className = "btn sel-odd";
+    else if (pickParity === "even") btnEven.className = "btn sel-even";
+    else btnParityNone.className = "btn sel-none";
+  }
+
+  btnBlack.addEventListener("click", () => { pickColor = "black"; applyColorStyles(); });
+  btnRed.addEventListener("click", () => { pickColor = "red"; applyColorStyles(); });
+  btnColorNone.addEventListener("click", () => { pickColor = "none"; applyColorStyles(); });
+
+  btnOdd.addEventListener("click", () => { pickParity = "odd"; applyParityStyles(); });
+  btnEven.addEventListener("click", () => { pickParity = "even"; applyParityStyles(); });
+  btnParityNone.addEventListener("click", () => { pickParity = "none"; applyParityStyles(); });
+
+  // init to "None" selected (like your screenshot)
+  applyColorStyles();
+  applyParityStyles();
+
+  // -------------------------
+  // Stats + rolls UI
+  // -------------------------
+  function money(x){ return `$${Math.round(x)}`; }
+
+  function updateTop(){
+    elBal.textContent = money(balance);
+    elLastPayout.textContent = money(lastPayout);
+  }
+
+  function updateStats(){
+    elSpins.textContent = String(totalSpins);
+    elWins.textContent = String(totalWins);
+    const rate = totalSpins === 0 ? 0 : (totalWins / totalSpins) * 100;
+    elWinrate.textContent = `${rate.toFixed(1)}%`;
+  }
+
+  function renderRolls(){
+    elRolls.innerHTML = "";
+    if (last10.length === 0){
+      const empty = document.createElement("div");
+      empty.style.color = "#9bb0da";
+      empty.style.fontWeight = "800";
+      empty.style.fontSize = "12.5px";
+      empty.textContent = "No rolls yet.";
+      elRolls.appendChild(empty);
+      return;
+    }
+
+    last10.forEach(r => {
+      const pill = document.createElement("div");
+      pill.className = "pill";
+
+      const dot = document.createElement("span");
+      dot.className = `dot ${r.c}`;
+
+      const txt = document.createElement("span");
+      txt.textContent = r.n;
+
+      pill.appendChild(dot);
+      pill.appendChild(txt);
+      elRolls.appendChild(pill);
+    });
+  }
+
+  // -------------------------
+  // Sparks effect (canvas particles)
+  // -------------------------
+  const canvas = document.getElementById("sparks");
+  const stage = document.querySelector(".stage");
+  const ctx = canvas.getContext("2d");
+
+  function resizeCanvas(){
+    const rect = stage.getBoundingClientRect();
+    canvas.width = Math.floor(rect.width * devicePixelRatio);
+    canvas.height = Math.floor(rect.height * devicePixelRatio);
+    canvas.style.width = rect.width + "px";
+    canvas.style.height = rect.height + "px";
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  function sparksBurst(){
+    // spawn around center of the numberBox
+    const box = document.querySelector(".numberBox").getBoundingClientRect();
+    const st = stage.getBoundingClientRect();
+    const cx = (box.left - st.left) + box.width/2;
+    const cy = (box.top - st.top) + box.height/2;
+
+    const particles = [];
+    const count = 70;
+    for (let i=0;i<count;i++){
+      const a = Math.random()*Math.PI*2;
+      const sp = 2 + Math.random()*5.2;
+      particles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(a)*sp,
+        vy: Math.sin(a)*sp,
+        life: 380 + Math.random()*320,
+        age: 0,
+        r: 1.2 + Math.random()*1.8
+      });
+    }
+
+    const start = performance.now();
+    const dur = 750;
+
+    function frame(t){
+      const dt = t - start;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+
+      particles.forEach(p => {
+        p.age += 16;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03; // gravity
+        p.vx *= 0.985;
+        p.vy *= 0.985;
+
+        const alpha = Math.max(0, 1 - (dt/dur));
+        ctx.globalAlpha = alpha;
+
+        // golden sparks
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = "rgba(246,196,83,0.95)";
+        ctx.fill();
+      });
+
+      ctx.restore();
+      if (dt < dur) requestAnimationFrame(frame);
+      else ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // -------------------------
+  // Game logic / payouts
+  // -------------------------
+  function showWarn(msg){
+    elWarn.style.display = "block";
+    elWarn.textContent = msg;
+  }
+  function clearWarn(){
+    elWarn.style.display = "none";
+    elWarn.textContent = "";
+  }
+
+  function setResultText(type, html){
+    // type: "win" | "lose" | "neutral"
+    const cls = type === "win" ? "win" : type === "lose" ? "lose" : "neutral";
+    elResultText.innerHTML = `<span class="${cls}">${html}</span>`;
+  }
+
+  function pickRandomResult(){
+    return wheel[Math.floor(Math.random()*wheel.length)];
+  }
+
+  function setBigNumber(result){
+    elBigNum.textContent = String(result.n);
+    elBigNum.classList.remove("red","black");
+    elBigNum.classList.add(result.c);
+  }
+
+  function addRoll(result){
+    last10.unshift(result);
+    if (last10.length > 10) last10.pop();
+    renderRolls();
+  }
+
+  function computeOutcome(result, bet){
+    // must choose at least one
+    const choseColor = pickColor !== "none";
+    const choseParity = pickParity !== "none";
+
+    const colorMatch = choseColor ? (pickColor === result.c) : null;
+    const parityMatch = choseParity ? (pickParity === result.p) : null;
+
+    // If both chosen:
+    if (choseColor && choseParity){
+      if (colorMatch && parityMatch){
+        return { payout: bet*4, net: bet*3, label: "WIN_BOTH" };
+      }
+      if (colorMatch || parityMatch){
+        return { payout: bet, net: 0, label: "BREAKEVEN" };
+      }
+      return { payout: 0, net: -bet, label: "LOSE" };
+    }
+
+    // Only one chosen:
+    if (choseColor){
+      if (colorMatch) return { payout: bet*2, net: bet, label: "WIN_ONE" };
+      return { payout: 0, net: -bet, label: "LOSE" };
+    }
+    if (choseParity){
+      if (parityMatch) return { payout: bet*2, net: bet, label: "WIN_ONE" };
+      return { payout: 0, net: -bet, label: "LOSE" };
+    }
+
+    // shouldn't happen if validated
+    return { payout: 0, net: 0, label: "INVALID" };
+  }
+
+  // -------------------------
+  // Spin animation (about 3 seconds)
+  // -------------------------
+  async function spinOnce(){
+    if (spinning) return;
+
+    clearWarn();
+
+    const bet = Number(elBet.value);
+    if (!Number.isFinite(bet) || bet <= 0){
+      showWarn("Enter a valid bet amount.");
+      return;
+    }
+    if (bet > balance){
+      showWarn("Bet is higher than your balance.");
+      return;
+    }
+    if (pickColor === "none" && pickParity === "none"){
+      showWarn("You must select Color or Odd/Even (or both).");
+      return;
+    }
+
+    // Ensure audio is unlocked (especially for iOS)
+    await unlockAudio();
+
+    // Start background if toggled on (and not already playing)
+    if (bgOn) safePlay(audio.bg, true);
+
+    // take bet upfront (stake)
+    balance -= bet;
+    updateTop();
+
+    spinning = true;
+    playBtn.disabled = true;
+    playBtn.style.filter = "saturate(.7) brightness(.9)";
+    setResultText("neutral", "Spinning…");
+
+    // Play spin sound (3s)
+    safePlay(audio.spin);
+
+    // number flipping for ~3s
+    const duration = 3000;
+    const intervalMs = 55;
+    const start = performance.now();
+
+    const flipTimer = setInterval(() => {
+      const tmp = pickRandomResult();
+      setBigNumber(tmp);
+    }, intervalMs);
+
+    // choose final result (uniform random from the 36 entries)
+    const final = pickRandomResult();
+
+    // stop after ~3s
+    setTimeout(async () => {
+      clearInterval(flipTimer);
+      setBigNumber(final);
+      addRoll(final);
+
+      totalSpins += 1;
+
+      const outcome = computeOutcome(final, bet);
+
+      // apply payout
+      lastPayout = outcome.payout;
+      balance += outcome.payout;
+
+      // win counting: only net profit > 0 counts as a win
+      if (outcome.net > 0) totalWins += 1;
+
+      updateTop();
+      updateStats();
+
+      // result message text (top-right above stats)
+      if (outcome.label === "WIN_BOTH"){
+        setResultText("win", `You Win!<br>${money(outcome.payout)} payout`);
+      } else if (outcome.label === "WIN_ONE"){
+        setResultText("win", `You Win!<br>${money(outcome.payout)} payout`);
+      } else if (outcome.label === "BREAKEVEN"){
+        setResultText("neutral", `Break even.<br>${money(outcome.payout)} returned`);
+      } else {
+        setResultText("lose", `You Lose<br>${money(0)} payout`);
+      }
+
+      // sounds + sparks
+      if (outcome.label === "WIN_BOTH" || outcome.label === "WIN_ONE"){
+        sparksBurst();
+        const winSound = audio.wins[Math.floor(Math.random()*audio.wins.length)];
+        safePlay(winSound);
+      } else if (outcome.label === "LOSE"){
+        safePlay(audio.lose);
+      } // breakeven => no win/lose sound
+
+      spinning = false;
+      playBtn.disabled = false;
+      playBtn.style.filter = "";
+    }, Math.max(0, duration - (performance.now() - start)));
+  }
+
+  // -------------------------
+  // Music toggle
+  // -------------------------
+  musicBtn.addEventListener("click", async () => {
+    await unlockAudio();
+    bgOn = !bgOn;
+    setMusicIcon();
+    if (bgOn) safePlay(audio.bg, true);
+  });
+
+  playBtn.addEventListener("click", spinOnce);
+
+  // Keyboard accessibility: Enter triggers spin if bet focused
+  elBet.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") spinOnce();
+  });
+
+  // initialize UI
+  updateTop();
+  updateStats();
+  renderRolls();
+  setMusicIcon();
+
+})();
+</script>
+</body>
+</html>
